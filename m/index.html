@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jin Chung — Data &amp; AI Executive</title>
+<meta name="description" content="Former CIO and practice builder who turns data and AI into revenue. Book a 30-minute conversation.">
+<meta property="og:title" content="Jin Chung — Data &amp; AI Executive">
+<meta property="og:description" content="Former CIO and practice builder who turns data and AI into revenue. Book a 30-minute conversation.">
+<meta property="og:image" content="https://jin-chung.github.io/photo.jpg">
+<meta property="og:url" content="https://jin-chung.github.io/m/">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="canonical" href="https://jin-chung.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Phone-first version of jin-chung.github.io — one column, thumb-friendly, no wide elements */
+  :root{--bg:#fbf8f1;--bg2:#f3ede0;--ink:#1d1a14;--muted:#6b6354;--soft:#3a342a;--line:rgba(60,45,15,.13);
+        --gold:#c49a3f;--hl:#94711f;--dark:#1f1b15;--dark2:#2a251d;--darkmuted:#bdb29c;--darkgold:#d9b866}
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px;
+       -webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  a{color:inherit;text-decoration:none}
+  .serif{font-family:Fraunces,Georgia,serif;font-weight:400;letter-spacing:-.01em}
+  .pad{padding:0 20px}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--hl);font-weight:600}
+
+  header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;padding-top:calc(14px + env(safe-area-inset-top))}
+  .mark{font-family:Fraunces,Georgia,serif;font-size:20px}
+  .mark span{color:var(--gold)}
+  .li{font-size:14px;color:var(--hl);font-weight:600}
+
+  .hero{padding:8px 20px 28px;text-align:center}
+  .avatar{width:148px;height:148px;margin:10px auto 18px;border-radius:50%;overflow:hidden;background:#fff;border:3px solid #fff;
+          box-shadow:0 0 0 1px var(--line),0 18px 40px -20px rgba(0,0,0,.35)}
+  .avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 8%;display:block}
+  h1{font-size:30px;line-height:1.12;margin:10px 0 12px}
+  h1 em{font-style:italic;color:var(--hl)}
+  .lede{color:var(--soft);font-size:16px;text-align:left}
+  .avail{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:13px;color:var(--muted)}
+  .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.15)}
+
+  .btn{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:999px;font-weight:600;font-size:15px}
+  .btn-gold{background:var(--gold);color:var(--ink)}
+  .btn-line{border:1px solid var(--line);background:#fff}
+  .ctas{display:grid;gap:10px;margin-top:22px}
+  .ctas .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+  .stats{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 20px}
+  .stat{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line)}
+  .stat:first-child{border-top:0}
+  .stat .n{font-family:Fraunces,Georgia,serif;font-size:24px;color:var(--hl);white-space:nowrap}
+  .stat .l{font-size:14px;color:var(--muted);line-height:1.4}
+
+  section{padding:40px 20px}
+  h2{font-size:26px;line-height:1.15;margin:8px 0 18px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:12px}
+  .card .k{font-size:12px;color:var(--hl);font-weight:600}
+  .card h3{font-size:17px;margin:6px 0 6px}
+  .card p{font-size:14.5px;color:var(--muted)}
+
+  .dark{background:var(--dark);color:#fbf8f1}
+  .dark .eyebrow{color:var(--darkgold)}
+  .res{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .r{background:var(--dark2);border:1px solid rgba(217,184,102,.18);border-radius:16px;padding:14px}
+  .r .big{font-family:Fraunces,Georgia,serif;font-size:24px;line-height:1.1}
+  .r p{font-size:13px;color:var(--darkmuted);margin-top:8px;line-height:1.45}
+  .r .who{font-size:11px;color:var(--darkgold);margin-top:8px;font-weight:600;letter-spacing:.04em}
+
+  .tl .role{padding:14px 0 14px 18px;border-left:2px solid var(--gold);position:relative}
+  .tl .role:before{content:"";position:absolute;left:-6px;top:20px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--gold)}
+  .role .when{font-size:12px;color:var(--muted)}
+  .role h3{font-size:15.5px;margin-top:2px}
+  .role .org{font-size:13.5px;color:var(--hl)}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:13px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--soft)}
+  .edu div{padding:12px 0;border-top:1px solid var(--line)}
+  .edu b{display:block;font-size:15px}
+  .edu span{font-size:13.5px;color:var(--muted)}
+
+  .close{text-align:center}
+  .close p{color:var(--muted);margin:0 auto 18px;max-width:420px}
+  footer{padding:24px 20px;font-size:12.5px;color:var(--muted);text-align:center;border-top:1px solid var(--line)}
+  footer a{color:var(--hl)}
+
+  .sticky{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+          background:rgba(251,248,241,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);z-index:10}
+  .full{display:block;font-size:12.5px;color:var(--muted);text-align:center;margin-top:14px;text-decoration:underline}
+
+  @media (min-width:700px){ body{max-width:560px;margin:0 auto;box-shadow:0 0 0 1px var(--line)} .sticky{max-width:560px;margin:0 auto} }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="mark" href="#top">Jin Chung<span>.</span></a>
+  <a class="li" href="https://www.linkedin.com/in/chungjin" target="_blank" rel="noopener">LinkedIn ↗</a>
+</header>
+
+<div class="hero" id="top">
+  <div class="avatar"><img src="/photo.jpg" alt="Jin Chung" width="148" height="148"></div>
+  <div class="eyebrow">Data &amp; AI Executive · Former CIO</div>
+  <h1 class="serif">Helping leaders turn data &amp; AI into <em>measurable growth.</em></h1>
+  <p class="lede">Former CIO and practice builder who turns data and AI into revenue. I've built data &amp; AI businesses from zero, run the P&amp;L and 400-person delivery organizations behind them, and advised Fortune 500 executives and boards on where AI genuinely pays off.</p>
+  <div class="avail"><span class="dot"></span>Taking new advisory &amp; leadership conversations</div>
+  <div class="ctas">
+    <a class="btn btn-gold" href="/book/">Book a 30-minute conversation →</a>
+    <div class="row">
+      <a class="btn btn-line" href="mailto:jinchung63@gmail.com">Email</a>
+      <a class="btn btn-line" href="tel:+14012699421">Call</a>
+    </div>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="n">$700M+</div><div class="l">Career revenue across global SIs and Fortune 500s</div></div>
+  <div class="stat"><div class="n">$300M</div><div class="l">Largest program sold: a five-year modernization</div></div>
+  <div class="stat"><div class="n">$9M→$22M</div><div class="l">Firm revenue in my first year as CIO</div></div>
+  <div class="stat"><div class="n">400</div><div class="l">Person global delivery organization led</div></div>
+</div>
+
+<section>
+  <div class="eyebrow">How I help</div>
+  <h2 class="serif">Where a conversation usually starts.</h2>
+  <div class="card"><div class="k">For executive teams</div><h3>Getting real value from AI</h3><p>Pressure-testing an AI roadmap, choosing where to invest first, and governance that holds up with the board.</p></div>
+  <div class="card"><div class="k">For services firms</div><h3>Building a data &amp; AI practice</h3><p>Offers, go-to-market, hyperscaler partnerships, delivery model and the P&amp;L behind it.</p></div>
+  <div class="card"><div class="k">For boards &amp; investors</div><h3>Diligence and modernization</h3><p>Technical and delivery diligence for a raise or acquisition, and large platform migrations.</p></div>
+</section>
+
+<section class="dark">
+  <div class="eyebrow">Selected impact</div>
+  <h2 class="serif">A few results.</h2>
+  <div class="res">
+    <div class="r"><div class="big">$40M+</div><p>Revenue in 18 months from an AI recruiting model</p><div class="who">Fortune 500 real estate</div></div>
+    <div class="r"><div class="big">$0→$4M+</div><p>Banking &amp; financial services business built from almost nothing</p><div class="who">Global data &amp; AI consultancy</div></div>
+    <div class="r"><div class="big">Series B</div><p>Led technical and delivery diligence through a successful raise</p><div class="who">Venture-backed data &amp; AI firm</div></div>
+    <div class="r"><div class="big">3 of 4</div><p>Of the largest data clean-room builds for major media companies</p><div class="who">Global systems integrator</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Career</div>
+  <h2 class="serif">From data scientist to CIO.</h2>
+  <div class="tl">
+    <div class="role"><div class="when">2025 – Present</div><h3>Chief Information Officer</h3><div class="org">Koantek</div></div>
+    <div class="role"><div class="when">2024 – 2025</div><h3>Sr. Director, Head of Engineering — TMT &amp; BFSI</h3><div class="org">Tredence</div></div>
+    <div class="role"><div class="when">2021 – 2024</div><h3>Principal — Google Cloud Insights &amp; Data · Customer First CoE</h3><div class="org">Capgemini</div></div>
+    <div class="role"><div class="when">2020 – 2021</div><h3>Sr. Director, Data Engineering &amp; Platform</h3><div class="org">Homer Learning</div></div>
+    <div class="role"><div class="when">2019 – 2020</div><h3>Director, Data Science &amp; Advanced Analytics</h3><div class="org">Realogy</div></div>
+    <div class="role"><div class="when">2017 – 2019</div><h3>NA Chief Technology Architect, Advanced Data Engineering</h3><div class="org">Capgemini</div></div>
+    <div class="role"><div class="when">2015 – 2017</div><h3>Data Scientist → Senior Data Scientist</h3><div class="org">Navy Federal · MetLife</div></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="eyebrow">Expertise</div>
+  <h2 class="serif">The toolkit.</h2>
+  <div class="chips">
+    <span class="chip">GenAI &amp; agentic AI</span><span class="chip">AI governance</span><span class="chip">Databricks</span>
+    <span class="chip">Google Cloud</span><span class="chip">AWS · Azure · Snowflake</span><span class="chip">Practice build</span>
+    <span class="chip">P&amp;L / GTM</span><span class="chip">Alliances</span><span class="chip">M&amp;A diligence</span><span class="chip">Global delivery</span>
+  </div>
+  <div class="edu" style="margin-top:26px">
+    <div><b>CUNY Graduate Center</b><span>M.Phil. &amp; M.A. Economics</span></div>
+    <div><b>Boston University</b><span>B.A. Economics · B.A. Biology</span></div>
+  </div>
+</section>
+
+<section class="close" style="padding-top:8px">
+  <h2 class="serif">Have a data or AI challenge worth 30 minutes?</h2>
+  <p>Pick a time that works for you. It goes straight onto my calendar with a Google Meet link.</p>
+  <a class="full" href="/?desktop=1">View full site</a>
+</section>
+
+<footer>© <span id="y">2026</span> Jin Chung · Atlanta, GA · <a href="mailto:jinchung63@gmail.com">jinchung63@gmail.com</a></footer>
+
+<div class="sticky"><a class="btn btn-gold" href="/book/">Book 30 minutes</a></div>
+
+<script>{ try { document.getElementById('y').textContent = new Date().getFullYear(); } catch (e) {} }</script>
+</body>
+</html>
