@@ -1,24 +1,368 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-palette="ivory">
 <head>
+<base target="_top">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jin Chung — Data & AI Executive</title>
+<title>Jin Chung — Data &amp; AI Executive</title>
 <meta name="description" content="Former CIO and practice builder who turns data and AI into revenue. Book a 30-minute conversation.">
-<meta property="og:title" content="Jin Chung — Data & AI Executive">
+<meta property="og:title" content="Jin Chung — Data &amp; AI Executive">
 <meta property="og:description" content="Former CIO and practice builder who turns data and AI into revenue. Book a 30-minute conversation.">
+<meta property="og:image" content="https://jin-chung.github.io/photo.jpg">
 <meta property="og:url" content="https://jin-chung.github.io/">
-<meta property="og:type" content="website">
 <meta name="theme-color" content="#fbf8f1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  html,body{margin:0;height:100%;background:#fbf8f1;overflow:hidden}
-  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
-  .fallback{position:fixed;bottom:12px;left:0;right:0;text-align:center;font:13px Arial,sans-serif;color:#6b6354;z-index:-1}
-  .fallback a{color:#94711f}
-</style>
+  /* palettes: set via <html data-palette="..."> */
+  :root,[data-palette=white]{--ink:#ffffff;--ink2:#f5f6f8;--line:rgba(15,23,42,.10);--text:#0f172a;--muted:#5b6475;--soft:#334155;
+    --gold:#2457ff;--gold2:#1d4ed8;--on:#ffffff;--glow:rgba(36,87,255,.10);--nav:rgba(255,255,255,.85);--hl:#1d4ed8;
+    --paper:#0f172a;--paper-ink:#ffffff;--paper-muted:#aab3c5;--card:#18223a;--card-line:rgba(255,255,255,.08);--card-big:#ffffff;--paper-acc:#8fb0ff;
+    --face1:#e8edff;--face2:#c9d6ff;--mono:#2457ff;--field:#ffffff}
+  [data-palette=slate]{--ink:#f3f4f1;--ink2:#e9ebe6;--line:rgba(20,30,28,.12);--text:#14201e;--muted:#5c6764;--soft:#2f3b38;
+    --gold:#0f766e;--gold2:#115e59;--on:#ffffff;--glow:rgba(15,118,110,.12);--nav:rgba(243,244,241,.85);--hl:#0f766e;
+    --paper:#ffffff;--paper-ink:#14201e;--paper-muted:#5c6764;--card:#f3f4f1;--card-line:#e1e4de;--card-big:#14201e;--paper-acc:#0f766e;
+    --face1:#d7ece9;--face2:#a8d5cf;--mono:#0f766e;--field:#ffffff}
+  [data-palette=charcoal]{--ink:#111315;--ink2:#181b1e;--line:rgba(255,255,255,.09);--text:#eef1f4;--muted:#99a1ab;--soft:#c9ced5;
+    --gold:#4f8cff;--gold2:#86afff;--on:#ffffff;--glow:rgba(79,140,255,.16);--nav:rgba(17,19,21,.85);--hl:#86afff;
+    --paper:#f4f5f7;--paper-ink:#111315;--paper-muted:#5d636b;--card:#ffffff;--card-line:#e3e5e9;--card-big:#111315;--paper-acc:#2f6fe8;
+    --face1:#23272c;--face2:#16191c;--mono:#86afff;--field:#0d0f11}
+  [data-palette=burgundy]{--ink:#fbf9f7;--ink2:#f3eeea;--line:rgba(60,20,30,.12);--text:#1f1418;--muted:#6b5c61;--soft:#3d2c32;
+    --gold:#7a1f3d;--gold2:#5e1730;--on:#ffffff;--glow:rgba(122,31,61,.10);--nav:rgba(251,249,247,.86);--hl:#7a1f3d;
+    --paper:#2a1219;--paper-ink:#ffffff;--paper-muted:#c9b3ba;--card:#3a1a24;--card-line:rgba(255,255,255,.08);--card-big:#ffffff;--paper-acc:#e7a3b8;
+    --face1:#f1dfe4;--face2:#d9b2bf;--mono:#7a1f3d;--field:#ffffff}
+  [data-palette=ivory]{--ink:#fbf8f1;--ink2:#f3ede0;--line:rgba(60,45,15,.13);--text:#1d1a14;--muted:#6b6354;--soft:#3a342a;
+    --gold:#c49a3f;--gold2:#b0882f;--on:#1d1a14;--glow:rgba(196,154,63,.16);--nav:rgba(251,248,241,.88);--hl:#94711f;
+    --paper:#1f1b15;--paper-ink:#fbf8f1;--paper-muted:#bdb29c;--card:#2a251d;--card-line:rgba(217,184,102,.18);--card-big:#fbf8f1;--paper-acc:#d9b866;
+    --face1:#f5ecd6;--face2:#e6d3a3;--mono:#94711f;--field:#ffffff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--text);background:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+  .serif{font-family:Fraunces,Georgia,serif;font-weight:400;letter-spacing:-.01em}
+  .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--hl);font-weight:600}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:var(--nav);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .mark{font-family:Fraunces,serif;font-size:20px;letter-spacing:.02em}
+  .mark span{color:var(--gold)}
+  .navlinks{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+  .navlinks a:hover{color:var(--text)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px;transition:.2s}
+  .btn-gold{background:var(--gold);color:var(--on)}
+  .btn-gold:hover{background:var(--gold2)}
+  .btn-ghost{border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+  .btn.sm{padding:9px 16px;font-size:13px}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;padding:96px 0 84px}
+  .hero:before{content:"";position:absolute;inset:-40% -10% auto auto;width:780px;height:780px;border-radius:50%;
+    background:radial-gradient(closest-side,var(--glow),transparent 70%)}
+  .hero:after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:56px 56px;mask-image:linear-gradient(180deg,rgba(0,0,0,.5),transparent 80%);pointer-events:none}
+  .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.35fr .9fr;gap:64px;align-items:center}
+  h1{font-size:clamp(44px,6vw,76px);line-height:1.02;margin:18px 0 22px}
+  h1 em{font-style:italic;color:var(--hl)}
+  .lede{font-size:19px;color:var(--soft);max-width:600px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+  .meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:30px;font-size:13px;color:var(--muted)}
+  .meta b{color:var(--text);font-weight:500}
+  .portrait{position:relative;justify-self:end;width:100%;max-width:380px;aspect-ratio:4/5;border-radius:28px;overflow:hidden;
+    background:#fff;border:1px solid var(--line);box-shadow:0 40px 80px -40px rgba(0,0,0,.35)}
+  .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;display:block}
+  .portrait img[hidden],.portrait .mono[hidden]{display:none}
+  .portrait .mono{position:absolute;inset:0;display:grid;place-items:center;font-family:Fraunces,serif;font-size:120px;color:var(--mono)}
+  .portrait .tag{position:absolute;left:16px;right:16px;bottom:16px;padding:14px 16px;border-radius:16px;background:var(--nav);backdrop-filter:blur(8px);
+    border:1px solid var(--line);font-size:13px;color:var(--muted)}
+  .portrait .tag b{display:block;color:var(--text);font-size:15px;font-weight:600}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4ade80;margin-right:6px;box-shadow:0 0 0 4px rgba(74,222,128,.15)}
+
+  /* stats */
+  .stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ink2)}
+  .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+  .stat{padding:40px 24px;border-left:1px solid var(--line)}
+  .stat:first-child{border-left:0;padding-left:0}
+  .stat .n{font-family:Fraunces,serif;font-size:clamp(38px,4.4vw,58px);white-space:nowrap;color:var(--hl);line-height:1}
+  .stat .l{margin-top:10px;font-size:14px;color:var(--muted)}
+
+  section{padding:96px 0}
+  .head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:44px}
+  h2{font-size:clamp(32px,4vw,46px);line-height:1.1;margin-top:12px}
+  .head p{max-width:420px;color:var(--muted)}
+
+  /* pillars */
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .pillar{padding:30px;border:1px solid var(--line);border-radius:22px;background:var(--ink2)}
+  .pillar .k{font-family:Fraunces,serif;color:var(--hl);font-size:15px}
+  .pillar h3{font-size:20px;margin:14px 0 10px;font-weight:600}
+  .pillar p{color:var(--muted);font-size:15px}
+
+  /* light section */
+  .light{background:var(--paper);color:var(--paper-ink)}
+  .light .eyebrow{color:var(--paper-acc)}
+  .light .head p{color:var(--paper-muted)}
+  .impact{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .card{background:var(--card);border-radius:20px;padding:28px;border:1px solid var(--card-line)}
+  .card .big{font-family:Fraunces,serif;font-size:36px;line-height:1;color:var(--card-big)}
+  .card .big small{font-size:18px;color:var(--paper-acc)}
+  .card p{margin-top:12px;color:var(--paper-muted);font-size:15px}
+  .card .who{margin-top:16px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--paper-acc);font-weight:600}
+
+  /* timeline */
+  .tl{position:relative;margin-left:8px}
+  .tl:before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:1px;background:linear-gradient(var(--gold),transparent)}
+  .role{position:relative;display:grid;grid-template-columns:190px 1fr;gap:28px;padding:0 0 34px 34px}
+  .role:before{content:"";position:absolute;left:-5px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--ink);border:2px solid var(--gold)}
+  .role .when{font-size:13px;color:var(--muted);padding-top:3px}
+  .role h3{font-size:18px;font-weight:600}
+  .role .org{color:var(--hl);font-size:14px;margin-top:2px}
+  .role p{color:var(--muted);font-size:15px;margin-top:8px;max-width:680px}
+
+  /* expertise */
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{padding:9px 16px;border-radius:999px;border:1px solid var(--line);font-size:14px;color:var(--soft);background:var(--ink2)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+  .edu div{padding:18px 0;border-bottom:1px solid var(--line)}
+  .edu b{display:block;font-weight:600}
+  .edu span{color:var(--muted);font-size:14px}
+
+  /* closing */
+  .closing{padding:0 0 96px}
+  .closing .box{border-radius:32px;padding:64px;text-align:center;background:
+    radial-gradient(600px 240px at 50% 0%,var(--glow),transparent),var(--ink2);border:1px solid var(--line)}
+  .closing h2{margin:14px auto 14px;max-width:700px}
+  .closing p{color:var(--muted);max-width:520px;margin:0 auto}
+  .closing .cta{justify-content:center}
+  footer{border-top:1px solid var(--line);padding:28px 0;font-size:13px;color:var(--muted)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+
+  .anim .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+  .anim .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.anim .reveal{opacity:1;transform:none;transition:none}}
+
+  @media (max-width:900px){
+    .navlinks{display:none}
+    .hero{padding:56px 0}
+    .hero .wrap{grid-template-columns:1fr;gap:40px}
+    .portrait{justify-self:start;max-width:300px;order:-1}
+    .stats .wrap{grid-template-columns:1fr 1fr}
+    .stat{border-left:0;padding:26px 0;border-top:1px solid var(--line)}
+    .stat:nth-child(-n+2){border-top:0}
+    .pillars,.impact,.two{grid-template-columns:1fr}
+    .head{flex-direction:column;align-items:start}
+    .role{grid-template-columns:1fr;gap:4px}
+    section{padding:72px 0}
+    .closing .box{padding:44px 24px}
+  }
+  @media (max-width:600px){
+    .wrap{padding:0 20px}
+    nav .wrap{height:58px}
+    .mark{font-size:18px}
+    .hero{padding:36px 0 44px}
+    .hero .wrap{gap:28px}
+    .portrait{max-width:none;width:100%;aspect-ratio:4/5;border-radius:22px}
+    .portrait .tag{left:12px;right:12px;bottom:12px;padding:10px 12px;font-size:12px}
+    .portrait .tag b{font-size:14px}
+    .portrait img{object-position:50% 0}
+    h1{font-size:38px;line-height:1.08;margin:12px 0 16px}
+    .lede{font-size:16px}
+    .cta{margin-top:24px;gap:10px}
+    .cta .btn{flex:1 1 auto;justify-content:center}
+    .meta{margin-top:20px;font-size:12px}
+    .stats .wrap{grid-template-columns:1fr}
+    .stat,.stat:first-child,.stat:nth-child(-n+2){display:flex;align-items:baseline;gap:16px;padding:18px 0;border-left:0;border-top:1px solid var(--line)}
+    .stat:first-child{border-top:0}
+    .stat .n{font-size:28px;min-width:150px;flex:none}
+    .stat .l{margin-top:0;font-size:14px;line-height:1.4}
+    section{padding:56px 0}
+    h2{font-size:30px}
+    .head{margin-bottom:28px}
+    .pillar,.card{padding:22px}
+    .card .big{font-size:30px}
+    .closing{padding-bottom:56px}
+    .closing .box{padding:36px 20px;border-radius:24px}
+    footer .wrap{flex-direction:column;align-items:flex-start}
+  }</style>
 </head>
 <body>
-<iframe src="https://script.google.com/macros/s/AKfycbwfiXjSMrwui3kOlIu3qAMEVzrhlg9zfNDLCIethHmlocbE8Z-qv1b3M9MIzvAQXUXz/exec" title="Jin Chung — Data & AI Executive" allow="clipboard-write"></iframe>
-<p class="fallback">If the page doesn't load, <a href="https://script.google.com/macros/s/AKfycbwfiXjSMrwui3kOlIu3qAMEVzrhlg9zfNDLCIethHmlocbE8Z-qv1b3M9MIzvAQXUXz/exec">open it directly</a>.</p>
+<script>window.CFG = {"name": "Jin Chung", "email": "jinchung63@gmail.com", "linkedin": "https://www.linkedin.com/in/chungjin", "photo": "/photo.jpg", "siteUrl": "https://jin-chung.github.io/", "bookUrl": "https://jin-chung.github.io/book/", "palette": "ivory"}; if (CFG.palette) document.documentElement.setAttribute("data-palette", CFG.palette);</script>
+
+<nav>
+  <div class="wrap">
+    <a class="mark" href="#top">Jin Chung<span>.</span></a>
+    <div class="navlinks">
+      <a href="#help">How I help</a><a href="#impact">Impact</a><a href="#career">Career</a><a href="#about">Expertise</a>
+    </div>
+    <a class="btn btn-gold sm js-book" href="#">Book 30 min</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Data &amp; AI Executive · Former CIO · Practice Builder</div>
+      <h1 class="serif">Helping leaders turn data &amp; AI into <em>measurable growth.</em></h1>
+      <p class="lede">Former CIO and practice builder who turns data and AI into revenue. I have built data &amp; AI businesses from zero, run the P&amp;L and 400-person delivery organizations behind them, and advised Fortune 500 executives and boards on where AI genuinely pays off. Today I help leadership teams and investors make those calls with confidence.</p>
+      <div class="cta">
+        <a class="btn btn-gold js-book" href="#">Book a 30-minute conversation →</a>
+        <a class="btn btn-ghost js-linkedin" href="#">LinkedIn</a>
+        <a class="btn btn-ghost js-email" href="#">Email</a>
+      </div>
+      <div class="meta">
+        <span>📍 <b>Atlanta, GA</b> · remote-first</span>
+        <span>Databricks · Google Cloud · AWS · Azure · Snowflake</span>
+      </div>
+    </div>
+    <div class="portrait">
+      <div class="mono js-mono">JC</div>
+      <img class="js-photo" alt="Portrait of Jin Chung" hidden>
+      <div class="tag"><b>Jin Chung</b><span class="dot"></span>Taking new advisory &amp; leadership conversations</div>
+    </div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat reveal"><div class="n">$700M+</div><div class="l">Revenue generated across consulting and enterprise roles</div></div>
+    <div class="stat reveal"><div class="n">$300M</div><div class="l">Largest program sold: a five-year modernization for a global media company</div></div>
+    <div class="stat reveal"><div class="n">$9M&rarr;$22M</div><div class="l">Firm revenue in my first year as CIO</div></div>
+    <div class="stat reveal"><div class="n">400</div><div class="l">Person global delivery organization led</div></div>
+  </div>
+</div>
+
+<section id="help">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eyebrow">How I help</div><h2 class="serif">Where a conversation usually starts.</h2></div>
+      <p>Most calls begin with one of these. If yours doesn't fit neatly, book the time anyway.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar reveal"><div class="k">For executive teams</div><h3>Getting real value from AI</h3><p>Pressure-testing an AI or GenAI roadmap, choosing where to invest first, and putting governance in place so it holds up with the board and regulators.</p></div>
+      <div class="pillar reveal"><div class="k">For services firms</div><h3>Building a data &amp; AI practice</h3><p>Standing up or scaling a practice: offers, go-to-market, hyperscaler and platform partnerships, delivery model and the P&amp;L behind it.</p></div>
+      <div class="pillar reveal"><div class="k">For boards &amp; investors</div><h3>Diligence and modernization</h3><p>Technical and delivery diligence for a raise or acquisition, and steering large platform migrations to Databricks, Snowflake and the major clouds.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="light" id="impact">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eyebrow">Selected impact</div><h2 class="serif">A few results.</h2></div>
+      <p>Work I&rsquo;m proud of, delivered with great teams across consulting, real estate, EdTech and financial services.</p>
+    </div>
+    <div class="impact">
+      <div class="card reveal"><div class="big">$40M<small>+</small></div><p>Revenue within 18 months from an AI recruiting model; new agents grew three times faster at 60% better margins.</p><div class="who">Fortune 500 real estate</div></div>
+      <div class="card reveal"><div class="big">$0&rarr;$4M<small>+</small></div><p>Built a banking and financial services line of business from almost nothing, alongside 2&times; growth in technology and media accounts.</p><div class="who">Global data &amp; AI consultancy</div></div>
+      <div class="card reveal"><div class="big">Series B</div><p>Led technical and delivery due diligence and briefed investors and the board through a successful raise.</p><div class="who">Venture-backed data &amp; AI firm</div></div>
+      <div class="card reveal"><div class="big">3 of 4</div><p>Of the largest data clean-room builds for major media and entertainment companies were delivered by my team.</p><div class="who">Global systems integrator</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="career">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eyebrow">Career</div><h2 class="serif">From data scientist to CIO.</h2></div>
+      <p>Each step built on the last: models, then platforms, then practices, then the whole operating company.</p>
+    </div>
+    <div class="tl">
+      <div class="role reveal"><div class="when">2025 – Present</div><div><h3>Chief Information Officer</h3><div class="org">Koantek — Databricks-focused data &amp; AI SI</div><p>Owned global delivery and go-to-market. Grew revenue from $9M to $22M in my first year, delivered 25+ Databricks programs, led a 400-person organization and supported a Series B raise.</p></div></div>
+      <div class="role reveal"><div class="when">2024 – 2025</div><div><h3>Senior Director, Head of Engineering — TMT &amp; BFSI</h3><div class="org">Tredence</div><p>Built the banking and financial services business from almost nothing to $4M+ and doubled technology and media revenue; delivered an agentic data-management system on AWS and Databricks.</p></div></div>
+      <div class="role reveal"><div class="when">2021 – 2024</div><div><h3>Principal — Head of Google Cloud, Insights &amp; Data · COO &amp; Chief Architect, Customer First</h3><div class="org">Capgemini</div><p>Led the North America Google Cloud Insights &amp; Data practice ($140M) and its data &amp; AI alliances with Google Cloud and NVIDIA. Earlier, co-founded the Customer First CoE ($25M in year one) and sold a $300M, five-year modernization program.</p></div></div>
+      <div class="role reveal"><div class="when">2020 – 2021</div><div><h3>Senior Director, Head of Data Engineering &amp; Platform</h3><div class="org">Homer Learning</div><p>Stood up a unified Databricks Delta Lake platform in three months; an early Apple SKAdNetwork pilot partner.</p></div></div>
+      <div class="role reveal"><div class="when">2019 – 2020</div><div><h3>Director, Data Science &amp; Advanced Analytics</h3><div class="org">Realogy (Century 21, ERA, Better Homes and Gardens)</div><p>Reported to the COO; AI products drove $40M+ in revenue and $45M+ in EBITDA growth. Two AIconics award finalists.</p></div></div>
+      <div class="role reveal"><div class="when">2017 – 2019</div><div><h3>North America Chief Technology Architect, Advanced Data Engineering</h3><div class="org">Capgemini</div><p>Founded the Advanced Data Engineering CoE, one of the largest Spark/Databricks practices of its time; led 250 engineers and built one of the largest Azure data platforms for a Fortune 500 beverage company.</p></div></div>
+      <div class="role reveal"><div class="when">2015 – 2017</div><div><h3>Data Scientist → Senior Data Scientist</h3><div class="org">Navy Federal Credit Union · MetLife</div><p>Predictive models for lending, marketing and underwriting worth $47M+ in revenue and acquisition value.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" style="padding-top:0">
+  <div class="wrap two">
+    <div>
+      <div class="eyebrow">Expertise</div>
+      <h2 class="serif" style="margin-bottom:26px">The toolkit.</h2>
+      <div class="chips">
+        <span class="chip">GenAI &amp; agentic AI</span><span class="chip">Responsible AI governance</span><span class="chip">Databricks Lakehouse</span>
+        <span class="chip">Google Cloud</span><span class="chip">AWS · Azure · Snowflake</span><span class="chip">MLOps</span>
+        <span class="chip">Practice &amp; CoE build</span><span class="chip">Consulting P&amp;L / GTM</span><span class="chip">Alliance management</span>
+        <span class="chip">M&amp;A &amp; investor diligence</span><span class="chip">CDP · clean rooms · MarTech</span><span class="chip">Global delivery</span>
+        <span class="chip">Talent &amp; mentorship</span>
+      </div>
+    </div>
+    <div class="edu">
+      <div class="eyebrow">Education</div>
+      <h2 class="serif" style="margin-bottom:12px">Trained as an economist.</h2>
+      <div><b>City University of New York, Graduate Center</b><span>M.Phil. Economics · M.A. Economics</span></div>
+      <div><b>Boston University</b><span>B.A. Economics · B.A. Biology</span></div>
+      <div><b>Honor societies</b><span>Omicron Delta Epsilon · Golden Key International</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="light" id="mentoring" style="padding:80px 0">
+  <div class="wrap two" style="align-items:center">
+    <div>
+      <div class="eyebrow">Paying it forward</div>
+      <h2 class="serif">The people matter most.</h2>
+    </div>
+    <div>
+      <p style="font-size:17px;color:var(--paper-muted);line-height:1.7">Developing people has always been part of how I lead. Several people I&rsquo;ve hired and developed now run teams of their own, as VPs at consulting firms and as AI leaders at major cloud and technology companies. I still mentor emerging data and AI leaders, and helping someone take their next step remains my favorite part of the work.</p>
+    </div>
+  </div>
+</section>
+
+<div class="closing">
+  <div class="wrap">
+    <div class="box reveal">
+      <div class="eyebrow">Let's talk</div>
+      <h2 class="serif">Have a data or AI challenge worth 30 minutes?</h2>
+      <p>Pick a time that works for you. It goes straight onto my calendar with a Google Meet link.</p>
+      <div class="cta"><a class="btn btn-gold js-book" href="#">See open times →</a><a class="btn btn-ghost js-linkedin" href="#">Connect on LinkedIn</a></div>
+    </div>
+  </div>
+</div>
+
+<footer><div class="wrap"><span>© <span class="js-year"></span> Jin Chung</span><span>Atlanta, GA · <a class="js-email" href="#">Email</a> · <a class="js-linkedin" href="#">LinkedIn</a></span></div></footer>
+
+<script>
+  (function(){
+    var C = window.CFG || {};
+    function all(s){return Array.prototype.slice.call(document.querySelectorAll(s));}
+    all('.js-book').forEach(function(a){a.href = C.bookUrl || '#';});
+    all('.js-linkedin').forEach(function(a){a.href = C.linkedin || '#'; a.target='_blank'; a.rel='noopener';});
+    all('.js-email').forEach(function(a){a.href = 'mailto:' + (C.email || '');});
+    all('.js-year').forEach(function(s){s.textContent = new Date().getFullYear();});
+    if (C.photo){
+      var img = document.querySelector('.js-photo');
+      img.onload = function(){img.hidden = false; document.querySelector('.js-mono').hidden = true;};
+      img.src = C.photo;
+    }
+    // in-page anchors must scroll inside the sandbox, not navigate the top window
+    all('a[href^="#"]').forEach(function(a){
+      if (a.classList.contains('js-book') && C.bookUrl) return;
+      a.addEventListener('click', function(e){
+        var id = a.getAttribute('href').slice(1); var el = id && document.getElementById(id);
+        if (el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth'}); }
+      });
+    });
+    // Fade-in on scroll; content is always visible if this can't run (embeds, previews, old browsers)
+    try {
+      if ('IntersectionObserver' in window) {
+        document.documentElement.classList.add('anim');
+        var io = new IntersectionObserver(function(es){
+          es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+        },{threshold:.05});
+        all('.reveal').forEach(function(el){ io.observe(el); });
+        setTimeout(function(){ all('.reveal').forEach(function(el){ el.classList.add('in'); }); }, 1500);
+      }
+    } catch (err) { document.documentElement.classList.remove('anim'); }
+  })();
+</script>
 </body>
 </html>
